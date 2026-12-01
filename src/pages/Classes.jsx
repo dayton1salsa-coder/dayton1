@@ -93,9 +93,8 @@ export default function Classes() {
         if (!formData.phone.trim()) newErrors.phone = 'Phone number is required'
         else if (formData.phone.length < 10) newErrors.phone = 'Enter a valid 10 digit phone number'
         if (!selectedPass) newErrors.selectedPass = 'Please choose a pass'
-        // The first person pays: their email is needed for the receipt and to find their passes later
-        if (cart.length === 0 && !formData.email.trim()) newErrors.email = 'Email is required for the person paying'
-        else if (formData.email.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(formData.email.trim())) newErrors.email = 'Enter a valid email'
+        // Email is optional (H07): without one, the phone number identifies them in Choreo.
+        if (formData.email.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(formData.email.trim())) newErrors.email = 'Enter a valid email'
         return newErrors
     }
 
@@ -459,7 +458,7 @@ export default function Classes() {
                                         </div>
                                         {showEmail || cart.length === 0 ? (
                                             <div className='co-field'>
-                                                <label>Email {cart.length === 0 ? '(for your receipt)' : '(optional)'}</label>
+                                                <label>Email (optional)</label>
                                                 <input
                                                     type='email'
                                                     name='email'

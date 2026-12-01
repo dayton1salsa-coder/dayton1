@@ -25,12 +25,30 @@ export const handler = async (event) => {
             if (!(qty >= 1 && qty <= 20)) return json(400, { error: 'Bad quantity.' })
         }
 
+        // No email (H07): email is optional on Heather's forms, but Choreo files every order
+        // under an email. Use one built from their phone number AND name instead, e.g.
+        // 9375551234.maria-lopez@no-email.invalid. The same person always lands on the same
+        // student record, and two people sharing one phone (a couple, a parent and kid) each
+        // keep their own record and passes. ".invalid" is a reserved ending: nothing is ever
+        // delivered there, and nobody can sign in with it.
+        const noEmailId = (phone, name) => {
+            const digits = String(phone || '').replace(/\D/g, '').slice(-10)
+            const who = String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40)
+            return digits.length === 10 && who ? `${digits}.${who}@no-email.invalid` : ''
+        }
+        const typedEmail = String(buyer.email || '').trim()
+        const buyerEmail = typedEmail || noEmailId(buyer.phone || people[0]?.phone, buyer.name)
+        if (!buyerEmail) return json(400, { error: 'Please enter an email, or your name and a 10 digit phone number.' })
+        const personName = p => `${String(p.firstName || '').trim()} ${String(p.lastName || '').trim()}`.trim()
+
         // 1. Choreo prices the cart and holds the order (and the merch stock).
         const r = await choreo('/api/website/prepare', {
-            buyer: { name: String(buyer.name || '').trim(), email: String(buyer.email || '').trim(), phone: buyer.phone || '' },
+            buyer: { name: String(buyer.name || '').trim(), email: buyerEmail, phone: buyer.phone || '' },
             people: people.map(p => ({
-                name: `${String(p.firstName || '').trim()} ${String(p.lastName || '').trim()}`.trim(),
-                email: String(p.email || '').trim(),
+                name: personName(p),
+                // No email: each person gets their own phone + name record, so their pass is theirs.
+                email: String(p.email || '').trim() || noEmailId(p.phone, personName(p)),
                 phone: p.phone || '',
                 pass_id: p.passId
             })),
@@ -55,6 +73,15 @@ export const handler = async (event) => {
 
         // 2. The PayPal order for exactly Choreo's total. custom_id links it back to Choreo.
         const total = money(r.data.total_cents)
+        // Pre-fill PayPal with what they already typed on our form (email + name), so they
+        // don't type it again on PayPal's login or "pay with card" screen (H06).
+        const payerEmail = typedEmail || String(people[0]?.email || '').trim() // never the no-email placeholder
+        const fullName = String(buyer.name || `${people[0]?.firstName || ''} ${people[0]?.lastName || ''}`).trim()
+        const [givenName, ...rest] = fullName.split(/\s+/)
+        const payer = {}
+        if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(payerEmail) && payerEmail.length <= 254) payer.email_address = payerEmail
+        if (givenName) payer.name = { given_name: givenName.slice(0, 140), ...(rest.length ? { surname: rest.join(' ').slice(0, 140) } : {}) }
+
         const token = await paypalToken()
         const res = await fetch(`${PP_BASE}/v2/checkout/orders`, {
             method: 'POST',
@@ -66,7 +93,8 @@ export const handler = async (event) => {
                     custom_id: r.data.order_id,
                     amount: { currency_code: 'USD', value: total, breakdown: { item_total: { currency_code: 'USD', value: total } } },
                     items: lines
-                }]
+                }],
+                ...(Object.keys(payer).length ? { payer } : {})
             })
         })
         const order = await res.json()
