@@ -5,3 +5,23 @@
 
 [functions]
   directory = "netlify/functions"
+
+# Security headers. The Content-Security-Policy only lets scripts load from this
+# site and PayPal (no inline scripts), which also keeps out anything injected
+# into the page. If you add a new outside service (a widget, analytics, a video
+# embed), add its domain to the matching line below or it will be blocked.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = """\
+      default-src 'self'; \
+      script-src 'self' https://*.paypal.com https://*.paypalobjects.com; \
+      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; \
+      font-src 'self' data: https://fonts.gstatic.com; \
+      img-src 'self' data: blob: https:; \
+      connect-src 'self' https://choreo.icanoki.com https://api.web3forms.com https://*.paypal.com https://*.paypalobjects.com; \
+      frame-src https://*.paypal.com https://*.paypalobjects.com https://*.venmo.com; \
+      object-src 'none'; \
+      base-uri 'self'"""
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
