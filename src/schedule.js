@@ -8,6 +8,29 @@ const SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'O
 const localDate = (iso, tz) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(iso))
 const localTime = (iso, tz) => new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' }).format(new Date(iso))
 
+// "8:30-10:30pm" (Heather's style); "11:30am-1:00pm" when it crosses noon.
+function timeRange(startIso, minutes, tz) {
+    const parts = (iso) => {
+        const [t, ap] = localTime(iso, tz).split(' ')
+        return { t, ap: (ap || '').toLowerCase() }
+    }
+    const a = parts(startIso)
+    if (!minutes) return `${a.t}${a.ap}`
+    const b = parts(new Date(Date.parse(startIso) + minutes * 60000).toISOString())
+    return a.ap === b.ap ? `${a.t}-${b.t}${b.ap}` : `${a.t}${a.ap}-${b.t}${b.ap}`
+}
+
+// 28 -> "28th", 21 -> "21st", 2 -> "2nd", 13 -> "13th"
+function ordinal(n) {
+    const v = n % 100
+    return n + (v >= 11 && v <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th'))
+}
+// "Dec. 28th", "May 4th"
+const longDay = (d) => {
+    const mon = SHORT[Number(d.slice(5, 7)) - 1]
+    return `${mon}${mon === 'May' ? '' : '.'} ${ordinal(Number(d.slice(8)))}`
+}
+
 // "18:30" -> "6:30" (evening classes, like the old page); mornings keep "AM".
 function clock(hhmm) {
     const [h, m] = hhmm.split(':').map(Number)
@@ -55,6 +78,8 @@ export function buildSchedule(data) {
     const events = (data.classes || []).filter(c => !c.weekly && localDate(c.starts_at, tz).startsWith(monthKey)).map(c => ({
         id: c.id,
         title: pretty(localDate(c.starts_at, tz)),
+        name: c.title,                                        // "End of the month social"
+        time: timeRange(c.starts_at, c.duration_min, tz),     // "8:30-10:30pm" (shown under the name)
         description: `${c.title} ${localTime(c.starts_at, tz)}${c.duration_min ? ` - ${localTime(new Date(Date.parse(c.starts_at) + c.duration_min * 60000).toISOString(), tz)}` : ''}`
     }))
 
@@ -81,7 +106,8 @@ export function buildSchedule(data) {
         month: MONTHS[m - 1],
         dayName: joinDays(weekdays.map(d => DAYS[d])),
         datesList,
-        cancellationNote: off.length ? `(No class ${off.map(pretty).join(', ')})` : '',
+        // "No classes Dec. 28th" / "No classes Dec. 21st & 28th"
+        cancellationNote: off.length ? `No classes ${joinDays(off.map((d, i) => (i === 0 ? longDay(d) : ordinal(Number(d.slice(8))))))}` : '',
         announcement: data.studio?.announcement || '',
         specialEvents: events,
         blocks,

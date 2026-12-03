@@ -336,7 +336,12 @@ export default function Classes() {
                             {specialEvents.map(event => (
                                 <div key={event.id} className='class-schedule special-event'>
                                     <h3>🔔 {event.title}</h3>
-                                    <p className='special-event-desc'>{event.description}</p>
+                                    {event.name ? (
+                                        <>
+                                            <p className='special-event-desc'>{event.name}</p>
+                                            <p className='special-event-desc special-event-time'>{event.time}</p>
+                                        </>
+                                    ) : <p className='special-event-desc'>{event.description}</p>}
                                 </div>
                             ))}
                         </div>
