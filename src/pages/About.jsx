@@ -2,9 +2,7 @@ import './About.css'
 import { Link } from 'react-router-dom'
 import React, { useRef, useState, useEffect } from 'react'
 import videoplaceholder from '../assets/dayton1-group.jpg'
-import silentdisco from '../assets/silentdisco.jpeg'
-import festival from '../assets/Festival.jpeg'
-import social from '../assets/social.jpeg'
+import { useChoreoEvents } from '../hooks/useChoreo'
 import salsa from '../assets/heather-dave.jpg'
 import bachata from '../assets/class-pic.jpg'
 import socialDancingPic from '../assets/sots-group.jpg'
@@ -23,16 +21,29 @@ const CLASSES = [
     { img: socialDancingPic, label: 'Social Dancing' }
 ]
 
-const UPCOMING_EVENTS = [
-    { img: silentdisco, url: '/Events' },
-    { img: festival, url: 'https://pacodayton.com/hispanic-heritage-festival/', external: true },
-    { img: social, url: '/Events' }
-]
+// Upcoming Events: the next 3 events from Choreo (Classes & events > Events), the same
+// list as the Events page. Heather changes them in Choreo; nothing to edit here.
+function EventTile({ event }) {
+    const inner = (
+        <>
+            {event.photo
+                ? <img src={event.photo} alt={event.title} loading='lazy' />
+                : <div className='about-event-blank'><span>{event.title}</span></div>}
+            <span className='about-event-date'>{event.date.replace(/, \d{4}$/, '')}</span>
+        </>
+    )
+    const b = event.button
+    if (b?.external) return <a href={b.url} target='_blank' rel='noreferrer' className='about-event-card'>{inner}</a>
+    if (b?.url) return <a href={b.url} className='about-event-card'>{inner}</a>
+    return <Link to='/Events' onClick={() => window.scroll(0, 0)} className='about-event-card'>{inner}</Link>
+}
 
 const AUTO_ROTATE_MS = 4000
 const RESUME_DELAY_MS = 6000
 
 export default function About() {
+    const { events, loading: eventsLoading } = useChoreoEvents()
+    const upcoming = events.filter(e => !e.canceled).slice(0, 3)
     const trackRef = useRef(null)
     const [activeIndex, setActiveIndex] = useState(0)
     const [paused, setPaused] = useState(false)
@@ -150,36 +161,19 @@ export default function About() {
                 </div>
             </div>
 
-            <div className='about-event-section'>
-                <h2>Upcoming Events</h2>
-                <div className='about-event-grid'>
-                    {UPCOMING_EVENTS.map((event, i) => (
-                        event.external ? (
-                            <a
-                                key={i}
-                                href={event.url}
-                                target='_blank'
-                                rel='noreferrer'
-                                className='about-event-card'
-                            >
-                                <img src={event.img} alt="Upcoming event" />
-                            </a>
-                        ) : (
-                            <Link
-                                key={i}
-                                to={event.url}
-                                onClick={() => window.scroll(0, 0)}
-                                className='about-event-card'
-                            >
-                                <img src={event.img} alt="Upcoming event" />
-                            </Link>
-                        )
-                    ))}
+            {(eventsLoading || upcoming.length > 0) && (
+                <div className='about-event-section'>
+                    <h2>Upcoming Events</h2>
+                    <div className={`about-event-grid about-event-count-${eventsLoading ? 3 : upcoming.length}`} aria-busy={eventsLoading}>
+                        {eventsLoading
+                            ? [0, 1, 2].map(i => <div key={i} className='about-event-card about-event-loading' />)
+                            : upcoming.map(event => <EventTile key={event.id} event={event} />)}
+                    </div>
+                    <Link to="/Events" onClick={() => window.scroll(0, 0)}>
+                        <button className='about-outline-btn about-outline-btn-dark'>More Info</button>
+                    </Link>
                 </div>
-                <Link to="/Events" onClick={() => window.scroll(0, 0)}>
-                    <button className='about-outline-btn about-outline-btn-dark'>More Info</button>
-                </Link>
-            </div>
+            )}
 
         </div>
     )

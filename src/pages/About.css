@@ -332,3 +332,44 @@
         aspect-ratio: 4 / 5;
     }
 }
+/* V─── Upcoming Events from Choreo (Dec 3) ─────────────── V */
+.about-event-card { position: relative; }
+
+.about-event-date {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    background: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    font-size: 11pt;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+/* No flyer uploaded: the event name on her black and gold. */
+.about-event-blank {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+    background: #000;
+    color: var(--secondary);
+    font-family: "Julius Sans One", serif;
+    font-size: 18pt;
+    text-align: center;
+}
+
+/* Fewer than 3 events: keep the cards the same size, centered (bigger screens). */
+@media screen and (min-width: 601px) {
+    .about-event-grid.about-event-count-1 { grid-template-columns: minmax(0, 320px); justify-content: center; }
+    .about-event-grid.about-event-count-2 { grid-template-columns: repeat(2, minmax(0, 320px)); justify-content: center; }
+}
+
+.about-event-loading {
+    animation: about-event-pulse 1.2s ease-in-out infinite;
+}
+@keyframes about-event-pulse { 50% { opacity: 0.5; } }

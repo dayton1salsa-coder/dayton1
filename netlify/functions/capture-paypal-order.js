@@ -40,7 +40,10 @@ export const handler = async (event) => {
         }
 
         // Record the sale in Choreo (try twice if Choreo is briefly busy).
-        const body = { order_id: choreoOrderId, paypal_capture_id: capture.id, amount_cents: cents(capture.amount?.value || '0') }
+        // Which button they used (PayPal says it in payment_source): Venmo, PayPal, or a card through PayPal.
+        const src = after.data?.payment_source || before.data?.payment_source || {}
+        const paidWith = src.venmo ? 'venmo' : (src.card || src.apple_pay || src.google_pay) ? 'card' : 'paypal'
+        const body = { order_id: choreoOrderId, paypal_capture_id: capture.id, amount_cents: cents(capture.amount?.value || '0'), paid_with: paidWith }
         let r = await choreo('/api/website/complete', body)
         if (!r.ok && r.status >= 500) r = await choreo('/api/website/complete', body)
         if (!r.ok) {

@@ -82,3 +82,15 @@
         line-height: 1;
     }
 }
+/* V─── FAQs from Choreo (Dec 3) ─────────────── V */
+/* A long question wraps instead of spilling out of its box; answers keep the
+   line breaks Heather types in Choreo. */
+.faqs-boxes {
+    height: auto;
+    min-height: 55px;
+    box-sizing: border-box;
+    gap: 12px;
+}
+.faqs-content p {
+    white-space: pre-line;
+}
