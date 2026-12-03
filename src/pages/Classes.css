@@ -19,6 +19,18 @@
 
 .classes-location p {
     letter-spacing: 2px;
+    /* Real line height, so an address that wraps on a phone doesn't print on top of itself. */
+    line-height: 1.25;
+    margin: 10px 16px;
+}
+
+@media (max-width: 600px) {
+    .classes-location {
+        font-size: 16pt;
+    }
+    .classes-location p {
+        letter-spacing: 1px;
+    }
 }
 
 .classes-schedule-header {
