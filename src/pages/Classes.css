@@ -1432,10 +1432,12 @@
     .classes-schedule-section .class-schedule { flex: 1 1 auto; min-width: 0; }
     .classes-schedule-section .days { flex: 0 0 320px; }
     .classes-schedule-section .sched-title { white-space: nowrap; }
+    .classes-schedule-section .sched-rows { width: 1140px; max-width: 100%; }
 }
 .days p.classes-reminder { margin-top: 18px; line-height: 1.4; }
 /* Time + class side by side, one row each */
-.sched-rows { display: grid; grid-template-columns: auto auto; column-gap: 15px; text-align: left; }
+.sched-rows { display: grid; grid-template-columns: auto 1fr; column-gap: 15px; text-align: left; width: min(100%, 860px); margin: 0 auto; }
+.schedule { width: 100%; }
 .sched-row { display: contents; }
 .schedule .sched-row p { margin: 4px 0; line-height: 1.35; }
 .schedule .sched-row p.sched-time { white-space: nowrap; }
