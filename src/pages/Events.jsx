@@ -27,7 +27,8 @@ function EventCard({ event, next }) {
                 <h3 className='event-card-title'>{event.title}</h3>
                 <p className='event-card-date'>{event.date}</p>
                 <p className='event-card-time'>{event.time}</p>
-                {event.place && <p className='event-card-location'>{event.place}</p>}
+                {/* On Par hidden on event cards for now (Dec 2026): classes moved to two places, so it could confuse */}
+                {event.place && !/on par/i.test(event.place) && <p className='event-card-location'>{event.place}</p>}
                 {event.priceLine && <p className='event-card-price'>{event.priceLine}</p>}
                 {button && <span className='event-card-btn'>{button.label}</span>}
             </div>

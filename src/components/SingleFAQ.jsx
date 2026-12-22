@@ -15,7 +15,7 @@ export default function SingleFAQ({ question, answer }) {
                     showAnswer ? <button className='button-open'>+</button> : <button className='button-close'>+</button>
                 }
             </div>
-            {showAnswer && <p>{answer}</p>}
+            {showAnswer && <p style={{ whiteSpace: 'pre-line' }}>{answer}</p>}
         </div>
     )
 }

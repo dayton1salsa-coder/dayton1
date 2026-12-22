@@ -4,7 +4,7 @@ export const faqData = [
     {
         id: 1,
         question: 'Where are you located?',
-        answer: 'On Par Entertainment, 4464 Indian Ripple Rd, Beavercreek, OH 45440',
+        answer: 'Monday nights: On Par Entertainment, 4464 Indian Ripple Rd, Beavercreek, OH 45440\n\nThursday nights: Elegance in Dance, 8967 Kingsridge Dr, Dayton, OH 45458',
     },
     {
         id: 2,
@@ -39,7 +39,7 @@ export const faqData = [
     {
         id: 8,
         question: 'How do I register for classes?',
-        answer: 'Please visit the Classes page of our website (Dayton1-salsa.com) to register and pay for classes.',
+        answer: 'Please visit the Classes page of our website (dayton1salsa.com) to register and pay for classes.',
     },
     {
         id: 9,
@@ -54,12 +54,12 @@ export const faqData = [
     {
         id: 11,
         question: 'What days are classes offered?',
-        answer: 'We have regular classes on Monday nights but always check our Classes page in case there are any Mondays we do not have classes for the month. We also offer pop-up series, workshops, and other dance events.  Information on future events can be found on our website, Facebook, or Instagram page.',
+        answer: 'Mondays at On Par Entertainment and Thursdays at Elegance in Dance, but always check our "Classes" page in case there are any days we do not have classes or if our schedule changes for the month. We also offer pop-up series, workshops and other dance events. Information on future events can be found on our website, dayton1salsa.com, Facebook or Instagram page (@DaytOn1Salsa).',
     },
     {
         id: 12,
         question: 'What are your current hours?',
-        answer: 'Typically, on Monday nights we have Bachata classes at 6:30pm, Social dancing at 7:15pm, and Salsa Classes at 7:45pm. On the last Monday of the month we typically have a social from 8:30-10:30. Please check the Classes section for all details about dates and times.',
+        answer: 'Monday nights at On Par Entertainment:\n6:30 Bachata (for beg., int. and adv. dancers)\n7:15 Bachata Social Dance Practice\n7:30 Salsa (for beg., int. and adv. dancers)\n8:15 Salsa Social Dance Practice\n\nThursday nights at Elegance in Dance:\n6:30 Simply Shines (Salsa & Bachata Footwork for adv. beg. and higher dancers)\n7:30 Thursday Night Dance Practice\n8:30 Bachata & Beyond\n\nPlease check the Classes page for this month\'s dates and any changes.',
     },
     {
         id: 13,
@@ -69,6 +69,6 @@ export const faqData = [
     {
         id: 14,
         question: 'What are your drop in rates?',
-        answer: 'The drop in rate is $25 per person for the night. Drop-in cost or just end of month socials is $15 per person',
+        answer: 'On a regular night: $20 per person for a single class, or $25 per person for 2 classes in 1 night.\n\nSpecial drop in rates on "Fin de mes" dance social nights: $10 per person for the social only, or $15 per person for 2 classes plus our DaytOn1 "Fin de mes" dance social.',
     },
 ]

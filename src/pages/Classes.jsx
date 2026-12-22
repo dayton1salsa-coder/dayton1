@@ -51,6 +51,7 @@ export default function Classes() {
     const dayName = schedule?.dayName || ''
     const datesList = schedule?.datesList || ''
     const cancellationNote = schedule?.cancellationNote || ''
+    const reminder = schedule?.reminder || ''
     const announcement = schedule?.announcement || ''
     const specialEvents = schedule?.specialEvents || []
     const blocks = schedule?.blocks || []
@@ -289,7 +290,7 @@ export default function Classes() {
                     <h3>{places.length > 1 ? 'Locations' : 'Location'}</h3>
                     {places.length > 1 ? places.map(pl => (
                         <div key={pl.name} style={{ marginBottom: 12 }}>
-                            <p><strong>{joinList(pl.days)}</strong></p>
+                            <p><strong>{joinList(pl.days.map(d => `${d.slice(0, -1)} nights`))}</strong></p>
                             <p>{pl.name}</p>
                             {pl.address && <p>{pl.address}</p>}
                         </div>
@@ -315,20 +316,24 @@ export default function Classes() {
                             <h3>{blocks.length > 1 ? month : dayName}</h3>
                             {blocks.length <= 1 && <p>{datesList}</p>}
                             {cancellationNote && <p>{cancellationNote}</p>}
+                            {reminder && <p className='classes-reminder'><strong>Reminder:</strong> {reminder}</p>}
                             {announcement && <p className='classes-announcement'>🔔 {announcement}</p>}
                         </div>
                         <div className='class-schedule'>
                             <h3>Class Schedule</h3>
                             {blocks.map(b => (
                                 <div key={b.weekday}>
-                                {blocks.length > 1 && <h4>{b.day}{places.length > 1 && b.place ? ` · ${b.place.name}` : ''}</h4>}
+                                {blocks.length > 1 && <h4>{places.length > 1 && b.place ? `${b.day.slice(0, -1)} nights at ${b.place.name}` : b.day}</h4>}
                                 {blocks.length > 1 && b.dates && <p className='schedule-dates'>{b.dates}</p>}
                                 <div className='schedule'>
-                                    <div className='times'>
-                                        {b.rows.map((r, i) => <p key={i}>{r.time}</p>)}
-                                    </div>
-                                    <div className='classes'>
-                                        {b.rows.map((r, i) => <p key={i}>{r.title}</p>)}
+                                    {/* Each time sits next to its class, so long names wrap cleanly on phones */}
+                                    <div className='sched-rows'>
+                                        {b.rows.map((r, i) => (
+                                            <div key={i} className='sched-row'>
+                                                <p className='sched-time'>{r.time}</p>
+                                                <p className='sched-title'>{r.title}</p>
+                                            </div>
+                                        ))}
                                     </div>
                                 </div>
                                 </div>

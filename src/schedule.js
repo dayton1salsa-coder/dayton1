@@ -3,6 +3,8 @@
 // one-off events. Heather edits classes in Choreo; this page follows.
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const DAYS = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays']
+// From this day of the month, the page shows next month's schedule.
+const SHOW_NEXT_FROM_DAY = 20
 const SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 const localDate = (iso, tz) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(iso))
@@ -60,14 +62,23 @@ export function buildSchedule(data) {
         }
         return out
     }
-    // This month's classes are all over: show next month.
+    // Show next month once this month's classes are all over, or from the 20th on
+    // (students are deciding on next month's pass by then).
     let dates = datesIn(y, m)
-    if (weekdays.length && !dates.some(d => d >= today)) {
+    let reminder = ''
+    if (weekdays.length && (!dates.some(d => d >= today) || Number(today.slice(8)) >= SHOW_NEXT_FROM_DAY)) {
+        // Classes still canceled this month: "No classes Monday, Dec. 28th" (shown as a reminder).
+        const offLeft = dates.filter(d => d >= today && canceledDays.has(d))
+        if (offLeft.length) {
+            const dayOf = (d) => DAYS[new Date(Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8))).getUTCDay()].slice(0, -1)
+            reminder = `No classes ${offLeft.map(d => `${dayOf(d)}, ${longDay(d)}`).join(' & ')}`
+        }
         m = m === 12 ? 1 : m + 1
         y = m === 1 ? y + 1 : y
         dates = datesIn(y, m)
     }
-    const pretty = (d) => `${SHORT[Number(d.slice(5, 7)) - 1]} ${Number(d.slice(8))}`
+    // "Jan. 4", like Heather writes it (May stays "May 4").
+    const pretty = (d) => { const mon = SHORT[Number(d.slice(5, 7)) - 1]; return `${mon}${mon === 'May' ? '' : '.'} ${Number(d.slice(8))}` }
     const held = dates.filter(d => !canceledDays.has(d))
     const off = dates.filter(d => canceledDays.has(d))
     // "Nov 2", "Nov 9", "Nov 16" -> "Nov 2, 9, 16"
@@ -108,6 +119,7 @@ export function buildSchedule(data) {
         datesList,
         // "No classes Dec. 28th" / "No classes Dec. 21st & 28th"
         cancellationNote: off.length ? `No classes ${joinDays(off.map((d, i) => (i === 0 ? longDay(d) : ordinal(Number(d.slice(8))))))}` : '',
+        reminder, // this month's last canceled classes, once next month is showing
         announcement: data.studio?.announcement || '',
         specialEvents: events,
         blocks,

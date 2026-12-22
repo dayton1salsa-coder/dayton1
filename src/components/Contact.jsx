@@ -38,10 +38,7 @@ function Contact() {
             <h2 className="contact-header">Contact Us</h2>
             <div className='contact-content'>
                 <div className='contact-info'>
-                    <h3>Address:</h3>
-                    <p>On Par Entertainment</p>
-                    <p>4464 Indian Ripple Rd</p>
-                    <p>Beavercreek, OH 45440</p>
+                    {/* Address removed (Dec 2026): classes are at two places now; see Classes and FAQs */}
                     <h3>Phone (Please Text):</h3>
                     <p>858-752-2578</p>
                     <h3>Email:</h3>

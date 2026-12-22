@@ -1424,3 +1424,31 @@
 /* Several class nights: each night's dates under its heading */
 .class-schedule h4 { line-height: 1.3; margin: 18px 0 4px; }
 .class-schedule p.schedule-dates { line-height: 1.3; margin: 0 0 6px; }
+
+/* Class schedule on the left, the month and reminders on the right (Dec 2026).
+   Smaller screens and phones: stacked, month first. */
+@media (min-width: 1600px) {
+    .classes-schedule-section { flex-direction: row-reverse; flex-wrap: nowrap; align-items: center; gap: 40px; }
+    .classes-schedule-section .class-schedule { flex: 1 1 auto; min-width: 0; }
+    .classes-schedule-section .days { flex: 0 0 320px; }
+    .classes-schedule-section .sched-title { white-space: nowrap; }
+}
+.days p.classes-reminder { margin-top: 18px; line-height: 1.4; }
+/* Time + class side by side, one row each */
+.sched-rows { display: grid; grid-template-columns: auto auto; column-gap: 15px; text-align: left; }
+.sched-row { display: contents; }
+.schedule .sched-row p { margin: 4px 0; line-height: 1.35; }
+.schedule .sched-row p.sched-time { white-space: nowrap; }
+
+/* Phones: a tighter schedule (Dec 2026) */
+@media (max-width: 768px) {
+    .classes-content .classes-location h3 { line-height: 1.2; margin: 0 0 10px; }
+    .classes-content .classes-location p { font-size: 15px; line-height: 1.35; margin: 2px 0; }
+    .classes-schedule-section .days h3 { font-size: 30pt; line-height: 1.15; margin: 0 0 6px; }
+    .classes-schedule-section .days p.classes-reminder { font-size: 15px; line-height: 1.4; margin: 0; letter-spacing: normal; }
+    .classes-schedule-section .class-schedule h3 { font-size: 20px; line-height: 1.2; margin: 16px 0 4px; }
+    .classes-schedule-section .class-schedule h4 { font-size: 16px; line-height: 1.3; letter-spacing: normal; margin: 18px 0 2px; }
+    .classes-schedule-section .class-schedule p.schedule-dates { font-size: 15px; letter-spacing: normal; margin: 0 0 4px; }
+    .sched-rows { column-gap: 10px; }
+    .classes-schedule-section .schedule .sched-row p { font-size: 15px; line-height: 1.3; margin: 3px 0; letter-spacing: normal; }
+}
