@@ -38,7 +38,8 @@ export function useChoreoPasses() {
         key: p.id,
         label: p.name,
         amount: dollars(p.price_cents),
-        duration: p.duration === 'day' ? 'day' : 'month',
+        // Drop-ins are for one night even when Choreo keeps them valid all month (so they can be bought ahead).
+        duration: p.duration === 'day' || /drop[\s-]?in/i.test(p.name) ? 'day' : 'month',
         goodThrough: p.good_through,
         highlight: p.highlight,
         description: p.description

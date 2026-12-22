@@ -7,6 +7,7 @@ import level3 from '../assets/rj-teaching.png'
 import PayPalButton from './PayPalButton'
 import { useChoreo, useChoreoPasses, useChoreoProducts } from '../hooks/useChoreo'
 import { buildSchedule } from '../schedule'
+import { groupPasses } from '../pass-groups'
 
 const emptyPerson = { firstName: '', lastName: '', phone: '', email: '' }
 const emptyPickup = { name: '', phone: '', email: '' }
@@ -360,14 +361,7 @@ export default function Classes() {
                     <h3>Monthly Rates:</h3>
                     <h4>{month}</h4>
                     <p>We offer classes in monthly cycles</p>
-                    <div className='rates'>
-                        {passTypes.map(pass => (
-                            <div className='rate-row' key={pass.id}>
-                                <span className='rate-label'>{pass.label}:</span>
-                                <span className='rate-price'>${pass.amount}</span>
-                            </div>
-                        ))}
-                    </div>
+                    {/* The price list was the same as the pass cards below, so it's gone (Dec 2026). */}
 
                     <div className='classes-paypal' id='register'>
                         {step === 1 && (
@@ -405,21 +399,36 @@ export default function Classes() {
                                                 No passes are available right now. Please check back soon or see the front desk.
                                             </span>
                                         ) : (
-                                            <div className='co-pass-grid'>
-                                                {visiblePasses.map(pass => (
-                                                    <button
-                                                        type='button'
-                                                        key={pass.id}
-                                                        className={`co-pass-card ${selectedPass === pass.key ? 'selected' : ''}`}
-                                                        onClick={() => {
-                                                            setSelectedPass(pass.key)
-                                                            setErrors({ ...errors, selectedPass: '' })
-                                                        }}
-                                                    >
-                                                        <span className='co-pass-name'>{pass.label}</span>
-                                                        <span className='co-pass-meta'>{pass.duration === 'day' ? 'Single visit' : 'Monthly'}</span>
-                                                        <span className='co-pass-price'>${pass.amount}</span>
-                                                    </button>
+                                            <div className='co-pass-groups'>
+                                                {/* Grouped by night, short names (Dec 2026) */}
+                                                {groupPasses(visiblePasses, places).map(g => (
+                                                    <div key={g.key} className='co-pass-group'>
+                                                        <div className='co-pass-group-head'>
+                                                            <span className='co-pass-group-title'>{g.title}</span>
+                                                            {g.sub && <span className='co-pass-group-sub'>{g.sub}</span>}
+                                                        </div>
+                                                        <div className='co-pass-grid'>
+                                                            {g.items.map(pass => (
+                                                                <button
+                                                                    type='button'
+                                                                    key={pass.id}
+                                                                    title={pass.label}
+                                                                    aria-label={`${pass.label}, $${pass.amount}`}
+                                                                    className={`co-pass-card ${selectedPass === pass.key ? 'selected' : ''} ${pass.detail ? 'wide' : ''}`}
+                                                                    onClick={() => {
+                                                                        setSelectedPass(pass.key)
+                                                                        setErrors({ ...errors, selectedPass: '' })
+                                                                    }}
+                                                                >
+                                                                    <span className='co-pass-top'>
+                                                                        <span className='co-pass-name'>{pass.short}</span>
+                                                                        <span className='co-pass-price'>${pass.amount}</span>
+                                                                    </span>
+                                                                    {pass.detail && <span className='co-pass-meta'>{pass.detail}</span>}
+                                                                </button>
+                                                            ))}
+                                                        </div>
+                                                    </div>
                                                 ))}
                                             </div>
                                         )}
