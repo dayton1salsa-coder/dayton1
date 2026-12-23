@@ -28,9 +28,9 @@ export function groupPasses(passes, places = []) {
     for (const p of passes) {
         const name = p.label || ''
         if (/drop[\s-]?in/i.test(name)) {
-            // "Drop-In (2 classes in 1 night)" -> "2 classes in 1 night"
+            // "Drop-In (2 classes in 1 night)" -> "2 classes in 1 night"; "(1 class for 1 night)" -> "1 class"
             const inner = name.match(/\(([^)]+)\)/)?.[1]
-            add('dropin', 'Drop-in', 'One night', p, inner ? sentence(tidy(inner.replace(/\b(for|in) 1 night\b/i, ''))) : name)
+            add('dropin', 'Drop-in', 'One night', p, inner ? sentence(tidy(inner.replace(/\bfor 1 night\b/i, ''))) : name)
             continue
         }
         const day = DAYS.find((d) => new RegExp(`\\b${d}s?\\b`, 'i').test(name))
