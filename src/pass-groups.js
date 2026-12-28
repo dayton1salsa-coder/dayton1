@@ -20,10 +20,10 @@ function shortName(name, dayName, placeName) {
 export function groupPasses(passes, places = []) {
     const placeFor = (day) => places.find((p) => p.days.some((d) => d.startsWith(day)))?.name || ''
     const groups = []
-    const add = (key, title, sub, pass, label, detail) => {
+    const add = (key, title, sub, pass, label, detail, perk) => {
         let g = groups.find((x) => x.key === key)
         if (!g) groups.push(g = { key, title, sub, items: [] })
-        g.items.push({ ...pass, short: label, detail })
+        g.items.push({ ...pass, short: label, detail, perk })
     }
     for (const p of passes) {
         const name = p.label || ''
@@ -37,7 +37,8 @@ export function groupPasses(passes, places = []) {
         const others = DAYS.filter((d) => d !== day && new RegExp(`\\b${d}s?\\b`, 'i').test(name))
         if (day && !others.length && !/both locations|all (dance )?classes/i.test(name)) {
             const place = placeFor(day)
-            add(day, `${day} nights`, place, p, shortName(name, day, place))
+            // Month passes for a night include the DaytOn1 "Fin de mes" social (Dec 2026), except dance practices
+            add(day, `${day} nights`, place, p, shortName(name, day, place), '', /practice/i.test(name) ? '' : 'Includes the Fin de mes social')
             continue
         }
         // Everything else (an all-access pass): its name before "(" or " - ", the rest as a line under it.

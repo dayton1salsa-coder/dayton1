@@ -1,164 +1,50 @@
-.contact-page {
-    width: 100%;
-    margin-top: 100px;
-    padding-bottom: 50px;
-    font-family: "Urbanist", sans-serif;
-}
-
-.contact-header {
-    color: var(--secondary);
-    font-family: "Julius Sans One", serif;
-    font-size: 30pt;
-    padding-bottom: 30px;
-}
-
-.contact-content {
-    display: flex;
-    justify-content: center;
-}
-
-.contact-info {
-    color: var(--primary);
-    font-family: "Julius Sans One", serif;
-    font-weight: 400;
-    font-style: normal;
-    width: 30vw;
-    padding-top: 50px;
-    text-align: left;
-    margin-left: 10vw;
-    border-right: 2px solid var(--secondary);
-}
-
-.contact-info h3 {
-    padding-top: 15px;
-    color: var(--secondary);
-}
-
-.contact-info p {
-    line-height: 8pt;
-}
-
-.contact-form {
-    font-family: "Urbanist", sans-serif;
-    width: 60vw;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 30px 0;
-}
-
-.form {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-}
-
-.field {
-    margin-bottom: 20px;
-    display: flex;
-    justify-content: center;
-}
-
-.name,
-.email,
-.phone {
-    font-family: "Urbanist", sans-serif;
-    font-size: 13pt;
+/* Contact (Dec 2026 redesign): centered, one column, same look as the homepage */
+.ct {
+    max-width: 900px;
+    margin: 100px auto 0;
+    padding: 0 24px 90px;
+    color: #f4f1ea;
+    font: 400 17px/1.6 'Jost', 'Urbanist', sans-serif;
     text-align: center;
-    width: 250px;
-    border-radius: 5px;
-    border: none;
-    margin-left: 10px;
+    scroll-margin-top: 20px;
 }
+.ct h2 { font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; letter-spacing: .02em; line-height: 1; font-size: 56px; margin: 0; color: #fff; }
+.ct-sub { color: #a7a299; margin: 8px 0 30px; }
 
-.message {
-    font-family: "Urbanist", sans-serif;
-    font-size: 13pt;
-    text-align: center;
-    border-radius: 5px;
-    border: none;
-    margin-left: 10px;
-    height: 200px;
-    resize: none;
-    min-width: 40vw;
+.ct-ways { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #2b2924; border-bottom: 1px solid #2b2924; }
+.ct-ways a { display: flex; flex-direction: column; gap: 2px; padding: 18px 10px; text-decoration: none; color: #f4f1ea; }
+.ct-ways a + a { border-left: 1px solid #2b2924; }
+.ct-ways small { color: var(--secondary); font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.ct-ways span { font-size: 17px; overflow-wrap: anywhere; }
+.ct-ways a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+
+.ct-form { display: flex; flex-direction: column; gap: 12px; margin-top: 40px; }
+.ct-or { margin: 0 0 4px; font-family: 'Bebas Neue', Impact, sans-serif; font-size: 28px; letter-spacing: .03em; color: #fff; }
+.ct-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ct-form input, .ct-form textarea {
+    box-sizing: border-box; width: 100%; min-width: 0;
+    background: #fff; border: 1px solid #fff; color: #111; border-radius: 0;
+    font: 400 16px 'Jost', sans-serif; padding: 13px 14px; text-align: left;
 }
-
-button {
-    background-color: var(--secondary);
-    color: var(--tertiary);
-    /* font-family: "Sanchez", serif; */
-    font-family: "Urbanist", serif;
-    letter-spacing: 1px;
-    font-size: 14pt;
-    padding: 10px;
-    width: fit-content;
-    border: none;
-    border-radius: 10px;
+.ct-form input::placeholder, .ct-form textarea::placeholder { color: #8a857c; }
+.ct-form textarea { resize: vertical; min-height: 130px; }
+.ct-form input:focus, .ct-form textarea:focus { outline: 3px solid var(--secondary); outline-offset: 0; }
+.ct-form button {
+    align-self: center; background: var(--secondary); color: #000; border: 0; border-radius: 0; margin-top: 6px;
+    font: 600 15px 'Jost', sans-serif; letter-spacing: .06em; text-transform: uppercase; padding: 15px 34px;
 }
+.ct-form button:hover { background: #fff; font-family: 'Jost', sans-serif; }
+.ct-form button:disabled { opacity: .6; }
+.ct-note { margin: 0; font-size: 15px; }
+.ct-note.ok { color: var(--secondary); }
+.ct-note.bad { color: #ff8a7a; }
 
-button:hover {
-    background-color: rgb(231, 189, 75, .85);
-}
-
-@media screen and (max-width: 815px) {
-
-    .contact-header {
-        padding-bottom: 0px;
-    }
-
-    .contact-content {
-        flex-wrap: wrap;
-        height: 100%;
-    }
-
-    .contact-info {
-        width: 90vw;
-        padding-top: 0px;
-        padding-bottom: 20px;
-        border-right: none;
-        border-bottom: 2px solid var(--secondary);
-        text-align: center;
-        margin-left: 0;
-        font-size: 14pt;
-    }
-
-    .contact-info h3 {
-        padding-top: 0px;
-        color: var(--secondary);
-    }
-
-    .contact-form {
-        width: 90vw;
-        display: flex;
-        padding-top: 20px;
-    }
-
-    .name,
-    .email,
-    .phone {
-        margin-left: 0px;
-    }
-
-    .message {
-        margin-left: 0px;
-        width: 60vw;
-    }
-
-}
-
-@media screen and (max-width: 650px) {
-
-    .message {
-        width: 80vw;
-    }
-}
-
-@media screen and (max-width: 450px) {
-
-    .contact-page {
-        width: 100%;
-        margin-top: 30px;
-    }
+@media (max-width: 860px) { .ct-ways { grid-template-columns: 1fr 1fr; } .ct-ways a:nth-child(3) { border-left: 0; } .ct-ways a:nth-child(n+3) { border-top: 1px solid #2b2924; } }
+@media (max-width: 700px) {
+    .ct { margin-top: 60px; padding: 0 16px 60px; font-size: 16px; }
+    .ct h2 { font-size: 44px; }
+    .ct-ways { grid-template-columns: 1fr; }
+    .ct-ways a + a { border-left: 0; border-top: 1px solid #2b2924; }
+    .ct-row { grid-template-columns: 1fr; }
+    .ct-form button { align-self: stretch; }
 }

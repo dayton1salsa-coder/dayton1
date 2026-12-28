@@ -19,17 +19,20 @@
     margin: 0;
 }
 
-/* Hero: the photo sits inside the page, title over it */
-.home-hero { position: relative; height: 520px; margin-top: 6px; overflow: hidden; }
-.home-hero-img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; display: block; }
-.home-hero::after { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, .42); }
+/* Hero: Heather's vertical video on the right, title on the left (phones: video fills the top) */
+.home-hero { position: relative; height: 560px; margin-top: 6px; overflow: hidden; background: #0d0c0a; }
+.home-hero-glow { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(40px) saturate(1.2); opacity: .45; }
+.home-hero-still, .home-hero-video { position: absolute; top: 0; right: 0; height: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: block; }
+.home-hero-video { z-index: 1; }
+.home-hero::after { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(90deg, rgba(0,0,0,.75) 0%, rgba(0,0,0,.45) 55%, rgba(0,0,0,0) 72%); pointer-events: none; }
 .home-hero-text {
-    position: absolute; inset: 0; z-index: 1;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; padding: 0 30px;
+    position: absolute; inset: 0 340px 0 0; z-index: 3;
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+    text-align: left; padding: 0 56px;
 }
 .home-hero h1 { font-size: 92px; color: #fff; text-shadow: 0 2px 18px rgba(0, 0, 0, .4); }
-.home-hero p { font-size: 19px; margin: 8px 0 0; max-width: 640px; color: #fff; }
+.home-hero p { font-size: 19px; margin: 12px 0 0; max-width: 560px; color: #fff; }
+@media (prefers-reduced-motion: reduce) { .home-hero-video { display: none; } }
 
 /* Quick buttons under the photo */
 .home-quick { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 14px; }
@@ -48,6 +51,9 @@
 .home-remind { text-align: center; color: var(--gold); font-weight: 600; margin: -6px 0 28px; }
 
 .home-days { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+.home-days { grid-template-columns: 1fr; gap: 34px; }
+.home-day.has-video { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: start; }
+.home-day-video { width: 220px; aspect-ratio: 4 / 5; object-fit: cover; display: block; background: #141310; }
 .home-day h3 { font-size: 30px; color: var(--gold); }
 .home-dates { font-weight: 600; margin: 2px 0; }
 .home-place { color: var(--mut); font-size: 15px; margin-bottom: 14px; }
@@ -82,13 +88,21 @@
 .home-price { font-family: 'Bebas Neue', sans-serif; font-size: 38px; color: var(--gold); line-height: 1; }
 .home-buy { background: var(--gold); color: #000; font-weight: 600; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; padding: 10px 16px; }
 .home-tile:hover .home-buy { background: #fff; color: #000; }
-.home-tile.wide { grid-column: 1 / -1; background: var(--gold); border-color: var(--gold); color: #000; display: grid; grid-template-columns: 340px 1fr auto; align-items: center; min-height: 0; }
+.home-tile.wide { grid-column: 1 / -1; background: var(--gold); border-color: var(--gold); color: #000; display: grid; grid-template-columns: 1fr auto; align-items: center; min-height: 0; }
 .home-tile.wide img { height: 100%; min-height: 170px; grid-row: 1 / 3; }
 .home-tile.wide .home-tag { margin: 0; padding: 22px 24px 0; color: #000; font-size: 15px; align-self: end; }
 .home-tile.wide .home-name { padding: 6px 24px 22px; font-size: 17px; align-self: start; color: #000; }
-.home-tile.wide .home-foot { grid-column: 3; grid-row: 1 / 3; gap: 22px; padding: 24px; }
+.home-tile.wide .home-foot { grid-column: 2; grid-row: 1 / 3; gap: 22px; padding: 24px; }
 .home-tile.wide .home-price { color: #000; font-size: 52px; }
 .home-tile.wide .home-buy { background: #000; color: var(--gold); }
+
+.home-levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.home-level { background: #141310; border: 1px solid #2b2924; display: flex; flex-direction: column; }
+.home-level img { width: 100%; height: 190px; object-fit: cover; display: block; }
+.home-level b { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 30px; line-height: 1; color: #fff; padding: 6px 16px 0; }
+.home-level-text { color: #cfcabf; padding: 6px 16px 20px; font-size: 16px; }
+
+.home-perk { display: block; font-style: normal; color: var(--gold); font-size: 14px; margin-top: 4px; }
 
 /* Events */
 .home-events { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -119,18 +133,23 @@
 
 @media (max-width: 700px) {
     .home { font-size: 16px; padding: 0 16px; }
-    .home-hero { height: 380px; }
+    .home-hero { height: 460px; }
+    .home-hero-glow { display: none; }
+    .home-hero-still, .home-hero-video { left: 0; width: 100%; aspect-ratio: auto; object-position: 50% 40%; }
+    .home-hero::after { background: linear-gradient(180deg, rgba(0,0,0,.15) 0%, rgba(0,0,0,.25) 45%, rgba(0,0,0,.8) 100%); }
+    .home-hero-text { inset: 0; justify-content: flex-end; align-items: center; text-align: center; padding: 0 20px 28px; }
     .home-hero h1 { font-size: 58px; }
     .home-hero p { font-size: 16px; }
     .home-quick { grid-template-columns: 1fr 1fr; }
     .home-quick a.gold { grid-column: 1 / -1; }
     .home-sec { padding-top: 60px; }
     .home-sec > h2 { font-size: 44px; }
-    .home-days { grid-template-columns: 1fr; gap: 34px; }
-    .home-tiles, .home-events { grid-template-columns: 1fr; }
+    .home-day.has-video { grid-template-columns: 1fr; gap: 16px; }
+    .home-day-video { width: 100%; max-height: 300px; aspect-ratio: 4 / 3; }
+    .home-tiles, .home-events, .home-levels { grid-template-columns: 1fr; }
     .home-tile.wide { grid-template-columns: 1fr; }
     .home-tile.wide img { grid-row: auto; height: 170px; }
-    .home-tile.wide .home-tag { margin-top: -30px; padding: 6px 14px 0; background: var(--gold); align-self: start; }
+    .home-tile.wide .home-tag { margin-top: 0; padding: 20px 16px 0; background: var(--gold); align-self: start; }
     .home-tile.wide .home-name { padding: 6px 16px 0; }
     .home-tile.wide .home-foot { grid-column: auto; grid-row: auto; padding: 16px; }
     .home-tile.wide .home-price { font-size: 38px; }

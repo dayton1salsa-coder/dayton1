@@ -442,6 +442,7 @@ export default function Classes() {
                                                                         <span className='co-pass-price'>${pass.amount}</span>
                                                                     </span>
                                                                     {pass.detail && <span className='co-pass-meta'>{pass.detail}</span>}
+                                                                    {pass.perk && <span className='co-pass-meta'>{pass.perk}</span>}
                                                                 </button>
                                                             ))}
                                                         </div>

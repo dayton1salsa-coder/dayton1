@@ -1,31 +1,66 @@
 import './Home.css'
 import { Link } from 'react-router-dom'
+import { useEffect, useRef } from 'react'
 import { useChoreo, useChoreoPasses, useChoreoEvents } from '../hooks/useChoreo'
 import { buildSchedule } from '../schedule'
 import { groupPasses } from '../pass-groups'
-import heroImg from '../assets/home/hero.jpg'
-import aboutImg from '../assets/home/c3.jpg'
-import p1 from '../assets/home/c2.jpg'
-import p2 from '../assets/home/tim.jpg'
+import heroVideo from '../assets/home/hero-video.mp4'
+import heroPoster from '../assets/home/hero-poster.jpg'
+import monVideo from '../assets/home/night-mon.mp4'
+import monPoster from '../assets/home/night-mon.jpg'
+import thuVideo from '../assets/home/night-thu.mp4'
+import thuPoster from '../assets/home/night-thu.jpg'
+import aboutImg from '../assets/home/fountain.jpg'
+import passSocial from '../assets/home/onpar-social.jpg'
+import passFestival from '../assets/home/festival.jpg'
+import passOnParGroup from '../assets/home/onpar-group.jpg'
+import passFriends from '../assets/home/owner-friends.jpg'
+import passThursday from '../assets/home/thursday-class.jpg'
+import passMembers from '../assets/home/members.jpg'
 import p3 from '../assets/home/g2.jpg'
 import p4 from '../assets/home/rj.jpg'
-import p5 from '../assets/home/c1.jpg'
 import heatherImg from '../assets/home/hh.jpg'
 import davidImg from '../assets/home/dh.jpg'
 import rjImg from '../assets/home/rjh.jpg'
 import brianImg from '../assets/home/bh.jpg'
+import level1Img from '../assets/home/noel.jpg'
 
 // Homepage (Dec 2026 redesign). Schedule, notice, passes and events all come from Choreo,
 // so Heather keeps editing them there. Only the instructor blurbs and the "first time" tips
 // are written here.
 
-const PASS_PHOTOS = [p1, p2, p3, p4, p5, aboutImg]
+// In tile order: drop-ins, Monday passes (On Par photos), Thursday passes (Elegance in Dance)
+const PASS_PHOTOS = [passSocial, passFestival, passOnParGroup, passFriends, passThursday, passMembers]
 
 const TEAM = [
     { name: 'Heather Sommer', role: 'Owner / Creative Director', img: heatherImg, bio: '' },
     { name: 'David Sommer', role: 'Instructor', img: davidImg, bio: 'Part of the Latin dance scene for over 10 years. A key member of The Get Down and organizer of Bachata Nights REMXD.' },
     { name: 'Ricky "RJ" Williams', role: 'Instructor', img: rjImg, bio: 'Dancing since 2017 and teaching since 2021 with DaytOn1 & Salsannati. A professional musician who brings musicality to the floor.' },
     { name: 'Brian Lugo', role: 'Instructor', img: brianImg, bio: '' },
+]
+
+// Short silent clips per class night (Dec 2026): Heather & Lamar at On Par (Mondays),
+// a Thursday class at Elegance in Dance. Keyed by weekday (0 = Sunday).
+const NIGHT_VIDEOS = { 1: { src: monVideo, poster: monPoster }, 4: { src: thuVideo, poster: thuPoster } }
+
+// Plays only while it's on screen (saves phone data); people with reduced motion get the still.
+function LoopVideo({ src, poster }) {
+    const ref = useRef(null)
+    useEffect(() => {
+        const v = ref.current
+        if (!v || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
+        const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause() }, { threshold: 0.25 })
+        io.observe(v)
+        return () => io.disconnect()
+    }, [])
+    return <video ref={ref} className='home-day-video' src={src} poster={poster} muted loop playsInline preload='none' aria-hidden='true' />
+}
+
+// Same levels as the Classes page
+const LEVELS = [
+    { n: 'Level 1', name: 'Beginner', text: 'Dancers with little to no experience', img: level1Img },
+    { n: 'Level 2', name: 'Beyond the Basics', text: 'Dancers with 1-2 years of experience', img: p3 },
+    { n: 'Level 3', name: 'Team Experience', text: 'For advanced dancers with 3 years or more experience', img: p4 },
 ]
 
 const buyLink = (id) => `/Classes?pass=${encodeURIComponent(id)}#register`
@@ -51,13 +86,14 @@ function passTiles(passes, places) {
                 key: b.items.map(p => p.id).join('-'),
                 tag: `${night} month pass`,
                 name: [b.items.map(p => p.short).join(' or '), g.sub].filter(Boolean).join(', '),
+                perk: b.items.every(p => p.perk) ? b.items[0].perk : '',
                 price: b.price,
                 to: b.items.length === 1 ? buyLink(b.items[0].id) : '/Classes#register',
             }))
         }
     }
     let n = 0
-    return tiles.map(t => ({ ...t, img: t.wide ? heroImg : PASS_PHOTOS[n++ % PASS_PHOTOS.length] }))
+    return tiles.map(t => ({ ...t, img: t.wide ? null : PASS_PHOTOS[n++ % PASS_PHOTOS.length] }))
 }
 
 export default function Home() {
@@ -74,8 +110,12 @@ export default function Home() {
 
     return (
         <div className='home'>
+            {/* Top: a short silent clip from Heather's "Are you ready?" video (Dec 2026). It's a phone
+                (vertical) video, so on computers it sits on the right with the title on the left. */}
             <section className='home-hero'>
-                <img src={heroImg} alt='DaytOn1 Salsa dancers' className='home-hero-img' />
+                <img src={heroPoster} alt='' className='home-hero-glow' aria-hidden='true' />
+                <img src={heroPoster} alt='DaytOn1 Salsa dancers at a social' className='home-hero-still' />
+                <video className='home-hero-video' src={heroVideo} poster={heroPoster} autoPlay muted loop playsInline preload='auto' aria-hidden='true' />
                 <div className='home-hero-text'>
                     <h1>Salsa &amp; Bachata in Dayton</h1>
                     {where.length > 0 && <p>{where.join('. ')}.</p>}
@@ -98,13 +138,16 @@ export default function Home() {
                     )}
                     <div className='home-days'>
                         {schedule.blocks.map(b => (
-                            <div className='home-day' key={b.weekday}>
+                            <div className={`home-day ${NIGHT_VIDEOS[b.weekday] ? 'has-video' : ''}`} key={b.weekday}>
+                                {NIGHT_VIDEOS[b.weekday] && <LoopVideo {...NIGHT_VIDEOS[b.weekday]} />}
+                                <div className='home-day-text'>
                                 <h3>{b.day.slice(0, -1)} nights</h3>
                                 {b.dates && <div className='home-dates'>{b.dates}</div>}
                                 {b.place && <div className='home-place'>{[b.place.name, b.place.address].filter(Boolean).join(', ')}</div>}
                                 {b.rows.map((r, i) => (
                                     <div className='home-row' key={i}><span>{r.time}</span><b>{r.title}</b></div>
                                 ))}
+                                </div>
                             </div>
                         ))}
                     </div>
@@ -129,6 +172,21 @@ export default function Home() {
                 </Link>
             </section>
 
+            <section className='home-sec' id='levels'>
+                <h2>Our levels</h2>
+                <p className='home-sub'>Classes run at the same time for different levels, so you can always find your spot.</p>
+                <div className='home-levels'>
+                    {LEVELS.map(l => (
+                        <div className='home-level' key={l.n}>
+                            <img src={l.img} alt='' loading='lazy' />
+                            <span className='home-tag'>{l.n}</span>
+                            <b>{l.name}</b>
+                            <span className='home-level-text'>{l.text}</span>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
             <section className='home-sec' id='passes'>
                 <h2>Class passes</h2>
                 <p className='home-sub'>Pay online with a credit card, Venmo or PayPal.</p>
@@ -137,9 +195,9 @@ export default function Home() {
                 <div className='home-tiles'>
                     {tiles.map(t => (
                         <Link key={t.key} to={t.to} className={`home-tile ${t.wide ? 'wide' : ''}`}>
-                            <img src={t.img} alt='' loading='lazy' />
+                            {t.img && <img src={t.img} alt='' loading='lazy' />}
                             <span className='home-tag'>{t.tag}</span>
-                            <span className='home-name'>{t.name}</span>
+                            <span className='home-name'>{t.name}{t.perk && <em className='home-perk'>{t.perk}</em>}</span>
                             <span className='home-foot'><span className='home-price'>${t.price}</span><span className='home-buy'>{t.to.includes('?pass=') ? 'Buy now' : 'See options'}</span></span>
                         </Link>
                     ))}
