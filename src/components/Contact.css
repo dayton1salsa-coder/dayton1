@@ -1,5 +1,5 @@
 .contact-page {
-    width: 100vw;
+    width: 100%;
     margin-top: 100px;
     padding-bottom: 50px;
     font-family: "Urbanist", sans-serif;
@@ -158,7 +158,7 @@ button:hover {
 @media screen and (max-width: 450px) {
 
     .contact-page {
-        width: 100vw;
+        width: 100%;
         margin-top: 30px;
     }
 }
