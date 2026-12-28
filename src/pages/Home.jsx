@@ -10,13 +10,13 @@ import monVideo from '../assets/home/night-mon.mp4'
 import monPoster from '../assets/home/night-mon.jpg'
 import thuVideo from '../assets/home/night-thu.mp4'
 import thuPoster from '../assets/home/night-thu.jpg'
-import aboutImg from '../assets/home/fountain.jpg'
+import aboutImg from '../assets/home/festival.jpg'
+import passFountain from '../assets/home/fountain.jpg'
 import passSocial from '../assets/home/onpar-social.jpg'
-import passFestival from '../assets/home/festival.jpg'
 import passOnParGroup from '../assets/home/onpar-group.jpg'
-import passFriends from '../assets/home/owner-friends.jpg'
+import passEleganceClass from '../assets/home/elegance-class.jpg'
 import passThursday from '../assets/home/thursday-class.jpg'
-import passMembers from '../assets/home/members.jpg'
+import passElegancePractice from '../assets/home/elegance-practice.jpg'
 import p3 from '../assets/home/g2.jpg'
 import p4 from '../assets/home/rj.jpg'
 import heatherImg from '../assets/home/hh.jpg'
@@ -29,8 +29,9 @@ import level1Img from '../assets/home/noel.jpg'
 // so Heather keeps editing them there. Only the instructor blurbs and the "first time" tips
 // are written here.
 
-// In tile order: drop-ins, Monday passes (On Par photos), Thursday passes (Elegance in Dance)
-const PASS_PHOTOS = [passSocial, passFestival, passOnParGroup, passFriends, passThursday, passMembers]
+// In tile order: drop-ins (any night), Monday passes (photos taken at On Par), Thursday passes (stills from the
+// Thursday class video at Elegance in Dance), so each pass shows the place it's for.
+const PASS_PHOTOS = [passFountain, passThursday, passSocial, passOnParGroup, passEleganceClass, passElegancePractice]
 
 const TEAM = [
     { name: 'Heather Sommer', role: 'Owner / Creative Director', img: heatherImg, bio: '' },

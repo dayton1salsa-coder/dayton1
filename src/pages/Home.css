@@ -116,7 +116,7 @@
 
 /* About band: full width, so it steps out of the page column */
 .home-about {
-    position: relative; margin: 90px calc(50% - 50vw) 0; background-size: cover; background-position: center 30%;
+    position: relative; margin: 90px calc(50% - 50vw) 0; background-size: cover; background-position: center 40%;
 }
 .home-about::before { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, .6); }
 .home-about div { position: relative; max-width: 800px; margin: 0 auto; padding: 110px 32px; text-align: center; }
