@@ -72,3 +72,8 @@
     }
 
 }
+/* Dec 2026: 'Powered by Choreo' replaces the ColorFlow logo */
+.powered { display: inline-flex; align-items: center; gap: 8px; color: #cfcabf; text-decoration: none; font-size: .95em; letter-spacing: .02em; }
+.powered span { color: #a7a299; font-size: 13px; letter-spacing: .04em; }
+.powered img { height: 24px; width: auto; display: block; }
+.powered:hover span { text-decoration: underline; text-underline-offset: 3px; }

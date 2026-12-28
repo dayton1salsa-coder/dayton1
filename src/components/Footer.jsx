@@ -2,7 +2,7 @@ import { Link, useLocation } from 'react-router-dom';
 import './Footer.css'
 import facebookLogo from '../assets/facebook-icon.png'
 import instagramLogo from '../assets/instagram-icon.png'
-import colorFlowLogo from '../assets/colorflow-logo.png'
+import choreoLogo from '../assets/choreo-logo-white.svg'
 
 function Footer() {
 
@@ -18,13 +18,10 @@ function Footer() {
                 </a>
             </div>
             <div className='ownership'>
-                <p className='copyright'>  &copy; 2025 DaytOn1 Salsa - All Rights Reserved</p>
+                <p className='copyright'>  &copy; {new Date().getFullYear()} DaytOn1 Salsa - All Rights Reserved</p>
                 <div className='dev-stuff'>
-                    <p > created by: </p>
-                    <a href="https://www.egodschalk.com/" target='_blank'>
-                        <img src={colorFlowLogo} alt="" className='cf-logo' /></a>
+                    <a href="https://icanoki.com/" target='_blank' rel='noreferrer' className='powered'><span>Powered by</span><img src={choreoLogo} alt='Choreo' /></a>
                 </div>
-
             </div>
         </div>
     );
