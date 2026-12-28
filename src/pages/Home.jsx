@@ -19,7 +19,7 @@ import brianImg from '../assets/home/bh.jpg'
 // so Heather keeps editing them there. Only the instructor blurbs and the "first time" tips
 // are written here.
 
-const PASS_PHOTOS = [p1, p2, p3, p4, p5, p1]
+const PASS_PHOTOS = [p1, p2, p3, p4, p5, aboutImg]
 
 const TEAM = [
     { name: 'Heather Sommer', role: 'Owner / Creative Director', img: heatherImg, bio: '' },
