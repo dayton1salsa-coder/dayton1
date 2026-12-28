@@ -1,8 +1,5 @@
 :root {
-  max-width: 1280px;
+  /* Dec 2026: the page fills the screen (was max-width 1280px with a -8px nudge for the old body margin) */
   margin: 0;
-  margin-left: -8px;
   text-align: center;
 }
-
-

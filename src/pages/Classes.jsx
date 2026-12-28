@@ -1,5 +1,6 @@
 import './Classes.css'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import classesPagePic from '../assets/tim-teaching.png'
 import level1 from '../assets/noel-1.png'
 import level2 from '../assets/group-2.png'
@@ -42,6 +43,22 @@ export default function Classes() {
     const [pickupErrors, setPickupErrors] = useState({})
 
     const visiblePasses = passTypes
+
+    // Links from the homepage (Dec 2026): /Classes?pass=<id>#register picks that pass and
+    // scrolls to Register & Pay; /Classes#register just scrolls there.
+    const location = useLocation()
+    const wantedPass = new URLSearchParams(location.search).get('pass')
+    useEffect(() => {
+        if (wantedPass && passTypes.some(p => p.key === wantedPass)) {
+            setTab('passes')
+            setSelectedPass(wantedPass)
+        }
+    }, [wantedPass, passTypes.length])
+    useEffect(() => {
+        if (location.hash !== '#register' || passesLoading) return
+        const t = setTimeout(() => document.getElementById('register')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60)
+        return () => clearTimeout(t)
+    }, [location.hash, location.search, passesLoading])
     const activeProducts = products.filter(p => p.active)
 
     const currentProductId = selectedProductId || activeProducts[0]?.id || ''

@@ -120,6 +120,10 @@ export function buildSchedule(data) {
         // "No classes Dec. 28th" / "No classes Dec. 21st & 28th"
         cancellationNote: off.length ? `No classes ${joinDays(off.map((d, i) => (i === 0 ? longDay(d) : ordinal(Number(d.slice(8))))))}` : '',
         reminder, // this month's last canceled classes, once next month is showing
+        // "Monday, Jan. 4th": the next class night that isn't canceled (for the notice bar)
+        firstClass: (() => { const d = held.find(x => x >= today); return d ? `${DAYS[new Date(Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8))).getUTCDay()].slice(0, -1)}, ${longDay(d)}` : '' })(),
+        // "January" classes start date in the same style, only once the month has switched over
+        nextMonthStarts: dates[0] > today,
         announcement: data.studio?.announcement || '',
         specialEvents: events,
         blocks,

@@ -7,6 +7,11 @@
 
 }
 
+/* Dec 2026: no page margin, and nothing can push the page wider than the screen
+   (the old full-width sections used 100vw, which made the page scroll sideways). */
+body { margin: 0; }
+html, body { overflow-x: clip; }
+
 ::selection {
   background: rgb(85, 92, 160);
   color: white;

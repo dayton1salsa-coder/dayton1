@@ -1,0 +1,140 @@
+/* Homepage (Dec 2026 redesign). Fonts: Bebas Neue for headings, Jost for text (index.html). */
+.home {
+    --gold: var(--secondary);
+    --ink: #f4f1ea;
+    --mut: #a7a299;
+    color: var(--ink);
+    font: 400 17px/1.6 'Jost', 'Urbanist', sans-serif;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 32px;
+    text-align: left;
+}
+
+.home h1, .home h2, .home h3 {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-weight: 400;
+    letter-spacing: .02em;
+    line-height: 1;
+    margin: 0;
+}
+
+/* Hero: the photo sits inside the page, title over it */
+.home-hero { position: relative; height: 520px; margin-top: 6px; overflow: hidden; }
+.home-hero-img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; display: block; }
+.home-hero::after { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, .42); }
+.home-hero-text {
+    position: absolute; inset: 0; z-index: 1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 0 30px;
+}
+.home-hero h1 { font-size: 92px; color: #fff; text-shadow: 0 2px 18px rgba(0, 0, 0, .4); }
+.home-hero p { font-size: 19px; margin: 8px 0 0; max-width: 640px; color: #fff; }
+
+/* Quick buttons under the photo */
+.home-quick { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 14px; }
+.home-quick a {
+    background: #151411; border: 1px solid #2b2924; color: var(--ink);
+    text-decoration: none; text-align: center; padding: 14px 8px;
+    font-size: 14px; letter-spacing: .08em; text-transform: uppercase;
+}
+.home-quick a:hover { border-color: #6d685e; }
+.home-quick a.gold { background: var(--gold); border-color: var(--gold); color: #000; font-weight: 600; }
+
+/* Sections */
+.home-sec { padding-top: 80px; scroll-margin-top: 20px; }
+.home-sec > h2 { font-size: 56px; text-align: center; color: #fff; }
+.home-sub { color: var(--mut); text-align: center; margin: 8px 0 34px; }
+.home-remind { text-align: center; color: var(--gold); font-weight: 600; margin: -6px 0 28px; }
+
+.home-days { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+.home-day h3 { font-size: 30px; color: var(--gold); }
+.home-dates { font-weight: 600; margin: 2px 0; }
+.home-place { color: var(--mut); font-size: 15px; margin-bottom: 14px; }
+.home-row { display: grid; grid-template-columns: 62px 1fr; gap: 12px; padding: 7px 0; }
+.home-row span { color: var(--mut); font-size: 15px; }
+.home-row b { font-weight: 600; font-size: 15px; letter-spacing: .02em; }
+.home-special { text-align: center; margin-top: 26px; color: #ddd8cd; }
+.home-special p { margin: 4px 0; }
+
+.home-first { text-align: center; }
+.home-first ul { list-style: none; padding: 0; margin: 0 auto 30px; max-width: 720px; }
+.home-first li { padding: 7px 0; color: #ddd8cd; }
+.home-first li b { color: var(--ink); }
+
+.home-btn {
+    display: inline-block; background: var(--gold); color: #000; text-decoration: none;
+    font-weight: 600; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; padding: 13px 24px;
+}
+
+/* Pass tiles */
+.home-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.home-tile { background: #fff; color: #1b1b1b; display: flex; flex-direction: column; text-decoration: none; min-height: 300px; }
+.home-tile.loading { background: #151411; }
+.home-tile img { width: 100%; height: 170px; object-fit: cover; display: block; }
+.home-tag {
+    align-self: flex-start; background: inherit; margin-top: -30px; padding: 6px 14px 0;
+    font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #6b6b6b;
+}
+.home-name { padding: 6px 16px 0; font-size: 16px; line-height: 1.4; flex: 1; }
+.home-foot { display: flex; justify-content: space-between; align-items: center; padding: 16px; }
+.home-price { font-family: 'Bebas Neue', sans-serif; font-size: 38px; color: #b8930a; line-height: 1; }
+.home-buy { background: var(--gold); color: #000; font-weight: 600; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; padding: 10px 16px; }
+.home-tile:hover .home-buy { background: #000; color: var(--gold); }
+.home-tile.wide { grid-column: 1 / -1; background: var(--gold); display: grid; grid-template-columns: 340px 1fr auto; align-items: center; min-height: 0; }
+.home-tile.wide img { height: 100%; min-height: 170px; grid-row: 1 / 3; }
+.home-tile.wide .home-tag { margin: 0; padding: 22px 24px 0; color: #000; font-size: 15px; align-self: end; }
+.home-tile.wide .home-name { padding: 6px 24px 22px; font-size: 17px; align-self: start; }
+.home-tile.wide .home-foot { grid-column: 3; grid-row: 1 / 3; gap: 22px; padding: 24px; }
+.home-tile.wide .home-price { color: #000; font-size: 52px; }
+.home-tile.wide .home-buy { background: #000; color: var(--gold); }
+
+/* Events */
+.home-events { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.home-ev { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #151411; color: #fff; text-decoration: none; }
+.home-ev img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.home-ev-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 16px 16px; background: linear-gradient(transparent, rgba(0, 0, 0, .85)); display: flex; flex-direction: column; }
+.home-ev-text b { font-size: 18px; }
+.home-ev-text em { color: var(--gold); font-style: normal; font-weight: 600; font-size: 14px; }
+
+.home-more { display: block; width: max-content; margin: 30px auto 0; color: var(--gold); letter-spacing: .06em; text-transform: uppercase; font-size: 14px; }
+
+/* About band: full width, so it steps out of the page column */
+.home-about {
+    position: relative; margin: 90px calc(50% - 50vw) 0; background-size: cover; background-position: center 30%;
+}
+.home-about::before { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, .6); }
+.home-about div { position: relative; max-width: 800px; margin: 0 auto; padding: 110px 32px; text-align: center; }
+.home-about h2 { font-size: 56px; color: var(--gold); }
+.home-about p { margin: 18px 0 0; font-size: 20px; font-weight: 500; color: #fff; }
+
+/* Instructors */
+.home-team { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 34px; }
+.home-team img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 22%; display: block; }
+.home-team h3 { font-size: 26px; margin-top: 14px; color: #fff; }
+.home-role { color: var(--gold); font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
+.home-team p { margin: 8px 0 0; color: #cfcabf; font-size: 15px; line-height: 1.55; }
+.home-team p.soon { color: var(--mut); font-style: italic; }
+
+@media (max-width: 700px) {
+    .home { font-size: 16px; padding: 0 16px; }
+    .home-hero { height: 380px; }
+    .home-hero h1 { font-size: 58px; }
+    .home-hero p { font-size: 16px; }
+    .home-quick { grid-template-columns: 1fr 1fr; }
+    .home-quick a.gold { grid-column: 1 / -1; }
+    .home-sec { padding-top: 60px; }
+    .home-sec > h2 { font-size: 44px; }
+    .home-days { grid-template-columns: 1fr; gap: 34px; }
+    .home-tiles, .home-events { grid-template-columns: 1fr; }
+    .home-tile.wide { grid-template-columns: 1fr; }
+    .home-tile.wide img { grid-row: auto; height: 170px; }
+    .home-tile.wide .home-tag { margin-top: -30px; padding: 6px 14px 0; background: var(--gold); align-self: start; }
+    .home-tile.wide .home-name { padding: 6px 16px 0; }
+    .home-tile.wide .home-foot { grid-column: auto; grid-row: auto; padding: 16px; }
+    .home-tile.wide .home-price { font-size: 38px; }
+    .home-about div { padding: 70px 16px; }
+    .home-about h2 { font-size: 44px; }
+    .home-about p { font-size: 17px; }
+    .home-team { grid-template-columns: 1fr 1fr; gap: 16px; }
+}
